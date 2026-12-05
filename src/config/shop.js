@@ -8,7 +8,7 @@ export const SHOP = {
   legalName: "Africano for Clothes",
   tagline: "Your style starts here.",
   taglineAr: "عشان الرجولة ليها ستايل",
-  logo: "/assets/logo.jpg",
+  logo: "/assets/logo.png",
   logoAlt: "Gold crowned lion above the shop wordmark, with the tagline For Clothes",
   favicon: "/assets/favicon.png",
 
@@ -20,6 +20,7 @@ export const SHOP = {
   whatsapp: "201015301123",
   instagram: "afri_canoa",
   facebook: "Africano.a",
+  facebookUrl: "https://www.facebook.com/profile.php?id=61582596575933",
   followers: "3.4K",
   email: "africano1199@gmail.com",
 
