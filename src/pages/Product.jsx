@@ -55,7 +55,10 @@ export default function Product() {
 
   const pickColour = (c) => {
     setSize("");
-    setParams({ colour: c.slug });
+    // Same page, only the colour changes: keep the scroll where it is.
+    // Without preventScrollReset the router jumps back to the top on every
+    // colour tap and the buyer has to scroll down to the swatches again.
+    setParams({ colour: c.slug }, { preventScrollReset: true });
   };
 
   const addToBag = () => {
