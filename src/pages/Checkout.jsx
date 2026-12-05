@@ -52,7 +52,7 @@ export default function Checkout() {
 
     const body = [
       `طلب جديد — ${SHOP.name}`,
-      "رقم الطلب: {ref}",
+      `رقم الطلب: ${ref}`,
       "",
       ...cart.lines.map(
         (l, i) =>

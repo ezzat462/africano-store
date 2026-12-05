@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CATEGORIES, STYLES } from "../data/catalog.js";
 import { brandOf, catName, styleBlurb, styleName } from "../lib/shop.js";
-import { SHOP } from "../config/shop.js";
 import ProductCard from "../components/ProductCard.jsx";
 
 export default function Shop() {
@@ -18,7 +17,6 @@ export default function Shop() {
 
   const q = (params.get("q") ?? "").trim();
   const category = params.get("category") ?? "";
-  const brand = params.get("brand") ?? "";
   const sort = params.get("sort") ?? "featured";
 
   // Keep the search box in sync with the URL (back/forward, filter chips
@@ -34,22 +32,9 @@ export default function Shop() {
     return `/shop${s ? `?${s}` : ""}`;
   };
 
-  const brands = useMemo(() => {
-    const list = [];
-    STYLES.forEach((s) => {
-      const b = s.brand || "house";
-      if (!list.includes(b)) list.push(b);
-    });
-    return list.sort((a, b) =>
-      a === "house" ? -1 : b === "house" ? 1 : a.localeCompare(b)
-    );
-  }, []);
-
   const results = useMemo(() => {
     const match = (s) => {
       if (category && s.category !== category) return false;
-      if (brand === "house" && s.brand) return false;
-      if (brand && brand !== "house" && s.brand !== brand) return false;
       if (q) {
         const hay = `${s.name} ${styleName(s)} ${brandOf(s)} ${catName(s.category)} ${s.blurb} ${styleBlurb(s)}`.toLowerCase();
         if (!hay.includes(q.toLowerCase())) return false;
@@ -62,22 +47,17 @@ export default function Shop() {
     else if (sort === "new") list.sort((a, b) => b.added - a.added);
     else list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.added - a.added);
     return list;
-  }, [q, category, brand, sort]);
+  }, [q, category, sort]);
 
   const title = q
     ? `نتيجة البحث: «${q}»`
     : category
     ? catName(category)
-    : brand
-    ? brand === "house"
-      ? SHOP.name
-      : brand
     : "كل حاجة في المحل";
 
   const active = [
     q && { label: `«${q}»`, to: href({ q: "" }) },
-    category && { label: catName(category), to: href({ category: "" }) },
-    brand && { label: brand === "house" ? SHOP.name : brand, to: href({ brand: "" }) }
+    category && { label: catName(category), to: href({ category: "" }) }
   ].filter(Boolean);
 
   return (
@@ -105,21 +85,6 @@ export default function Shop() {
                   to={href({ category: c.slug })}
                 >
                   {catName(c.slug)}
-                </Link>
-              ))}
-            </div>
-          </div>
-          <div className="filter-row">
-            <span className="filter-label">{"الماركة"}</span>
-            <div className="filter-row">
-              <Link className={`chip${!brand ? " is-on" : ""}`} to={href({ brand: "" })}>{"كل الماركات"}</Link>
-              {brands.map((b) => (
-                <Link
-                  key={b}
-                  className={`chip${brand === b ? " is-on" : ""}`}
-                  to={href({ brand: b })}
-                >
-                  {b === "house" ? SHOP.name : b}
                 </Link>
               ))}
             </div>
