@@ -160,25 +160,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="house">
-        <div className="wrap">
-          <img className="house-logo" src={SHOP.logo} alt="" width="240" height="237" loading="lazy" />
-          <div>
-            <span className="sec-label">{"05 — المحل"}</span>
-            <h2>{"بتشتري لوك كامل، مش قطعة"}</h2>
-            <p className="house-ar">{SHOP.taglineAr}</p>
-            <p>{"بنختار كل قطعة بإيدينا ونظبّطها مع اللي بيمشي معاها، فبتخرج من المحل بلوك جاهز تلبسه. ولو مقاسك خلص، بنقولك على طول، وتقدر تسيب رقمك ونكلّمك أول ما يوصل."}</p>
-            <div className="house-brands">
-              {BRAND_STRIP.map((b) => <span key={b} className="ltr">{b}</span>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="sec wrap sec-tight" id="visit">
         <div className="visit">
           <div>
-            <span className="sec-label">{"06 — زورنا"}</span>
+            <span className="sec-label">{"05 — زورنا"}</span>
             <h2 className="sec-title">{"تعالى جربه"}</h2>
             <dl className="visit-list">
               <div>
