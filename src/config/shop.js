@@ -34,7 +34,7 @@ export const SHOP = {
     line2: "الجيزة، مصر"
   },
   hours: "Open daily",
-  mapsUrl: "https://maps.google.com/?q=Manshaat+El-Qanater+Giza+Egypt",
+  mapsUrl: "https://maps.app.goo.gl/9RyCooqrSaVAi1726",
 
   palette: {
     black: "#0B0B0C",
