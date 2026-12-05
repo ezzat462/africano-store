@@ -44,9 +44,14 @@ export default function VideoBlock() {
 
   useEffect(() => {
     const v = video.current;
-    if (!v || !near || calm) return;
-    v.load();
-    v.play().catch(() => {});
+    if (!v || calm) return;
+    // Sources are always attached (see below): play when the block scrolls
+    // into view, pause when it leaves. No load()/play() race.
+    if (near) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
   }, [near, calm]);
 
   return (
@@ -66,15 +71,11 @@ export default function VideoBlock() {
         loop
         playsInline
         autoPlay={!calm}
-        preload="none"
+        preload="metadata"
         aria-label="A walk through the shop: the shopfront, the rails, the knitwear wall and the shoe wall"
       >
-        {near && !calm && (
-          <>
-            <source src="/assets/shop-tour.webm" type="video/webm" />
-            <source src="/assets/shop-tour.mp4" type="video/mp4" />
-          </>
-        )}
+        <source src="/assets/shop-tour.webm" type="video/webm" />
+        <source src="/assets/shop-tour.mp4" type="video/mp4" />
       </video>
       <span className="video-tag">The shop · 8s</span>
     </div>

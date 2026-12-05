@@ -52,6 +52,7 @@ export default function Footer() {
             <li><a href={SHOP.mapsUrl} target="_blank" rel="noopener noreferrer">{"اللوكيشن"}</a></li>
             <li><a href={`tel:${SHOP.phoneIntl.replace(/[^\d+]/g, "")}`} className="ltr">{SHOP.phone}</a></li>
             <li><a href={`https://instagram.com/${SHOP.instagram}`} className="ltr">@{SHOP.instagram}</a></li>
+            <li><a href={SHOP.facebookUrl} target="_blank" rel="noopener noreferrer">{"فيسبوك · Africano.a"}</a></li>
             <li><a href={`mailto:${SHOP.email}`} className="ltr">{SHOP.email}</a></li>
           </ul>
         </div>

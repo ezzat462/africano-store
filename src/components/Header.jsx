@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { SHOP } from "../config/shop.js";
 import { useCart } from "../context/CartContext.jsx";
 import { waLink } from "../lib/shop.js";
@@ -23,6 +23,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Keep the search box in sync with the URL (back/forward, or arriving
+  // from a search elsewhere), instead of keeping stale text.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    setQ(params.get("q") ?? "");
+  }, [location.search]);
 
   const LINKS = [
     { to: "/shop", label: "كل حاجة" },
