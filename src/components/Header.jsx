@@ -58,56 +58,58 @@ export default function Header() {
   };
 
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link className="brandmark" to="/" aria-label={`${SHOP.name} — الصفحة الرئيسية`}>
-          <span className="brandmark-chip">
-            <img src={SHOP.logo} alt={SHOP.logoAlt} width="52" height="52" />
-          </span>
-        </Link>
-
-        <nav className="nav" aria-label={"التنقل الأساسي"}>
-          {LINKS.map((l) =>
-            l.to ? (
-              <Link key={l.label} to={l.to}>{l.label}</Link>
-            ) : (
-              <a key={l.label} href={l.href}>{l.label}</a>
-            )
-          )}
-        </nav>
-
-        <div className="header-actions">
-          <form className="search" role="search" onSubmit={submit}>
-            <label className="sr-only" htmlFor="q-top">{"دوّر على موديل أو ماركة"}</label>
-            <input
-              id="q-top"
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={"دوّر"}
-              autoComplete="off"
-            />
-            <button type="submit" aria-label={"دوّر"}><SearchIcon /></button>
-          </form>
-
-          <Link className="bag" to="/cart" aria-label={`السلة، ${count} قطعة`}>
-            <BagIcon />
-            <span className="bag-label">{"السلة"}</span>
-            {count > 0 && <span className="bag-count">{count}</span>}
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <Link className="brandmark" to="/" aria-label={`${SHOP.name} — الصفحة الرئيسية`}>
+            <span className="brandmark-chip">
+              <img src={SHOP.logo} alt={SHOP.logoAlt} width="52" height="52" />
+            </span>
           </Link>
 
-          <button
-            className="menu-btn"
-            type="button"
-            aria-expanded={open}
-            aria-controls="nav-panel"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="sr-only">{"القائمة"}</span>
-            <span className="menu-bars" aria-hidden="true" />
-          </button>
+          <nav className="nav" aria-label={"التنقل الأساسي"}>
+            {LINKS.map((l) =>
+              l.to ? (
+                <Link key={l.label} to={l.to}>{l.label}</Link>
+              ) : (
+                <a key={l.label} href={l.href}>{l.label}</a>
+              )
+            )}
+          </nav>
+
+          <div className="header-actions">
+            <form className="search" role="search" onSubmit={submit}>
+              <label className="sr-only" htmlFor="q-top">{"دوّر على موديل أو ماركة"}</label>
+              <input
+                id="q-top"
+                type="search"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={"دوّر"}
+                autoComplete="off"
+              />
+              <button type="submit" aria-label={"دوّر"}><SearchIcon /></button>
+            </form>
+
+            <Link className="bag" to="/cart" aria-label={`السلة، ${count} قطعة`}>
+              <BagIcon />
+              <span className="bag-label">{"السلة"}</span>
+              {count > 0 && <span className="bag-count">{count}</span>}
+            </Link>
+
+            <button
+              className="menu-btn"
+              type="button"
+              aria-expanded={open}
+              aria-controls="nav-panel"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="sr-only">{"القائمة"}</span>
+              <span className="menu-bars" aria-hidden="true" />
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {open && (
         <div className="nav-panel" id="nav-panel">
@@ -138,6 +140,6 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
