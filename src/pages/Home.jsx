@@ -197,16 +197,16 @@ export default function Home() {
 
           <div className="panel">
             <h3>{"اطلب على واتساب"}</h3>
-            <p className="sec-sub">{"أغلب الطلبات بتمشي كده: رسالة، مقاس، سعر، ويبقى ليك."}</p>
+            <p className="sec-sub">{"من غير ما تصوّر حاجة — الطلب بيتبعت من الموقع على واتساب على طول."}</p>
             <ol>
-              <li><span>{"ابعت القطعة اللي عايزها ومقاسك على واتساب."}</span></li>
-              <li><span>{"نرد عليك بالسعر والمتاح في مقاسك."}</span></li>
-              <li><span>{"ادفع كاش عند الاستلام، أو استلم من المحل."}</span></li>
+              <li><span>{"اختار القطعة ومقاسك من الموقع، وضيفها للسلة."}</span></li>
+              <li><span>{"من السلة كمّل بياناتك، والموقع يجهّز رسالة الطلب ويفتح واتساب."}</span></li>
+              <li><span>{"دوس إرسال، والمحل يأكد معاك. ادفع كاش عند الاستلام أو استلم من المحل."}</span></li>
             </ol>
             <p style={{ marginTop: 22 }}>
-              <a className="btn btn-gold w-full" href={waLink(`أهلاً ${SHOP.name}، عايز أطلب من الموقع.`)}>
-                {"افتح واتساب"}
-              </a>
+              <Link className="btn btn-gold w-full" to="/shop">
+                {"ابدأ التسوق"}
+              </Link>
             </p>
             {SHOP.demoData && <p className="demo-tag">{demoNote()}</p>}
           </div>
