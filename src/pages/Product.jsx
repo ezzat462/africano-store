@@ -90,7 +90,7 @@ export default function Product() {
     setNotifyValue("");
   };
 
-  const waText = `أهلاً ${SHOP.name}، عايز ${name} بلون ${cName}${size ? `، ${t("pdp.size")} ${size}` : ""}. متاح؟`;
+  const waText = `أهلاً ${SHOP.name}، عايز ${name} بلون ${cName}${size ? `، مقاس ${size}` : ""}. متاح؟`;
 
   return (
     <>

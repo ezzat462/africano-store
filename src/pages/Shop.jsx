@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CATEGORIES, STYLES } from "../data/catalog.js";
 import { brandOf, catName, styleBlurb, styleName } from "../lib/shop.js";
@@ -20,6 +20,12 @@ export default function Shop() {
   const category = params.get("category") ?? "";
   const brand = params.get("brand") ?? "";
   const sort = params.get("sort") ?? "featured";
+
+  // Keep the search box in sync with the URL (back/forward, filter chips
+  // clearing q, or arriving from the header search).
+  useEffect(() => {
+    setTerm(q);
+  }, [q]);
 
   const href = (over) => {
     const next = new URLSearchParams(params);
@@ -59,7 +65,7 @@ export default function Shop() {
   }, [q, category, brand, sort]);
 
   const title = q
-    ? "نتيجة البحث: «{q}»"
+    ? `نتيجة البحث: «${q}»`
     : category
     ? catName(category)
     : brand

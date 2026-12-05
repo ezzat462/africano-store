@@ -139,7 +139,7 @@ export default function Home() {
         <div className="video-block">
           <VideoBlock />
           <div className="video-copy">
-            <span className="sec-label">{"05 — جوه المحل"}</span>
+            <span className="sec-label">{"04 — جوه المحل"}</span>
             <h2 className="sec-title">{"المحل من جوه"}</h2>
             <p className="lede">{"المحل في الجلاتمة، منشأة القناطر: استاندات جاكيتات وبالطو من الأول للآخر، حيطة تريكو، وحيطة جزمة فيها Nike و BOSS. تعالى بص بنفسك."}</p>
             <ul className="video-facts">
@@ -164,7 +164,7 @@ export default function Home() {
         <div className="wrap">
           <img className="house-logo" src={SHOP.logo} alt="" width="240" height="237" loading="lazy" />
           <div>
-            <span className="sec-label">{"04 — المحل"}</span>
+            <span className="sec-label">{"05 — المحل"}</span>
             <h2>{"بتشتري لوك كامل، مش قطعة"}</h2>
             <p className="house-ar">{SHOP.taglineAr}</p>
             <p>{"بنختار كل قطعة بإيدينا ونظبّطها مع اللي بيمشي معاها، فبتخرج من المحل بلوك جاهز تلبسه. ولو مقاسك خلص، بنقولك على طول، وتقدر تسيب رقمك ونكلّمك أول ما يوصل."}</p>
@@ -175,7 +175,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec wrap" id="visit">
+      <section className="sec wrap sec-tight" id="visit">
         <div className="visit">
           <div>
             <span className="sec-label">{"06 — زورنا"}</span>
@@ -193,6 +193,10 @@ export default function Home() {
               <div>
                 <dt>{"إنستجرام"}</dt>
                 <dd><a className="ltr" href={`https://instagram.com/${SHOP.instagram}`}>@{SHOP.instagram}</a></dd>
+              </div>
+              <div>
+                <dt>{"فيسبوك"}</dt>
+                <dd><a className="ltr" href={SHOP.facebookUrl} target="_blank" rel="noopener noreferrer">{"Africano.a"}</a></dd>
               </div>
               <div>
                 <dt>{"الإيميل"}</dt>
