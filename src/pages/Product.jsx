@@ -30,6 +30,7 @@ export default function Product() {
   const cart = useCart();
   const toast = useToast();
   const guide = useRef(null);
+  const imgRef = useRef(null);
 
   const [size, setSize] = useState(params.get("size") ?? "");
   const [notifyValue, setNotifyValue] = useState("");
@@ -61,9 +62,123 @@ export default function Product() {
     setParams({ colour: c.slug }, { preventScrollReset: true });
   };
 
-  const addToBag = () => {
+  // الطيارة: نسخة من صورة المنتج بتطير لقايمة السلة في الهيدر. تجميلي فقط —
+  // الإضافة للسلة بتحصل قبلها، وأي غلطة هنا مش بتأثر على الطلب.
+  const flyToBag = (imgEl, buttonEl) => {
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const bag = document.querySelector(".bag");
+      if (!bag) return;
+      const target = bag.getBoundingClientRect();
+      const start = imgEl
+        ? imgEl.getBoundingClientRect()
+        : buttonEl.getBoundingClientRect();
+      const cx = start.left + start.width / 2;
+      const cy = start.top + start.height / 2;
+      const tx = target.left + target.width / 2;
+      const ty = target.top + target.height / 2;
+      const clone = imgEl ? imgEl.cloneNode() : document.createElement("div");
+      if (imgEl) {
+        clone.src = imgEl.currentSrc || imgEl.src;
+      } else {
+        clone.style.background = "var(--gold)";
+        clone.style.borderRadius = "12px";
+      }
+      Object.assign(clone.style, {
+        position: "fixed",
+        left: `${cx - start.width / 2}px`,
+        top: `${cy - start.height / 2}px`,
+        width: `${start.width}px`,
+        height: `${start.height}px`,
+        zIndex: 200,
+        pointerEvents: "none",
+        margin: 0,
+        borderRadius: "12px",
+        boxShadow: "0 18px 40px rgba(0, 0, 0, 0.45)",
+        objectFit: "cover"
+      });
+      document.body.appendChild(clone);
+      const midX = (cx + tx) / 2;
+      const midY = Math.min(cy, ty) - 90;
+      clone
+        .animate(
+          [
+            { transform: "translate(0, 0) scale(1)", opacity: 1, offset: 0 },
+            {
+              transform: `translate(${midX - cx}px, ${midY - cy}px) scale(0.45)`,
+              opacity: 0.95,
+              offset: 0.55
+            },
+            {
+              transform: `translate(${tx - cx}px, ${ty - cy}px) scale(0.08)`,
+              opacity: 0,
+              offset: 1
+            }
+          ],
+          { duration: 750, easing: "cubic-bezier(0.45, 0, 0.2, 1)" }
+        )
+        .onfinish = () => {
+          clone.remove();
+          bag.classList.remove("bag--bump");
+          void bag.offsetWidth;
+          bag.classList.add("bag--bump");
+          setTimeout(() => bag.classList.remove("bag--bump"), 450);
+        };
+    } catch {
+      /* تجميلي فقط — الإضافة للسلة تمت بالفعل */
+    }
+  };
+
+  const floatPlusOne = (buttonEl) => {
+    try {
+      if (!buttonEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const r = buttonEl.getBoundingClientRect();
+      const pill = document.createElement("span");
+      pill.textContent = "+1";
+      Object.assign(pill.style, {
+        position: "fixed",
+        left: `${r.left + r.width / 2 - 14}px`,
+        top: `${r.top - 8}px`,
+        zIndex: 200,
+        pointerEvents: "none",
+        background: "var(--gold)",
+        color: "#0B0B0C",
+        fontSize: "13px",
+        fontWeight: 700,
+        padding: "3px 9px",
+        borderRadius: "999px"
+      });
+      document.body.appendChild(pill);
+      pill
+        .animate(
+          [
+            { transform: "translateY(0)", opacity: 1 },
+            { transform: "translateY(-46px)", opacity: 0 }
+          ],
+          { duration: 800, easing: "ease-out" }
+        )
+        .onfinish = () => pill.remove();
+    } catch {
+      /* تجميلي فقط */
+    }
+  };
+
+  const addToBag = (e) => {
     cart.add({ style: style.slug, colour: colour.slug, size, qty: 1 });
     toast(`اتضاف للسلة — ${cName} / ${size}`);
+    const btn = e?.currentTarget;
+    if (btn) {
+      flyToBag(imgRef.current, btn);
+      floatPlusOne(btn);
+      try {
+        btn.animate(
+          [{ transform: "scale(1)" }, { transform: "scale(0.96)" }, { transform: "scale(1)" }],
+          { duration: 220, easing: "ease-out" }
+        );
+      } catch {
+        /* تجميلي فقط */
+      }
+    }
   };
 
   const notify = (e) => {
@@ -111,6 +226,7 @@ export default function Product() {
         <div className="pdp-gallery">
           <div className="pdp-main">
             <img
+              ref={imgRef}
               src={colour.image}
               srcSet={srcSet(colour.image)}
               sizes="(max-width: 960px) 92vw, 46vw"
@@ -230,7 +346,7 @@ export default function Product() {
               className="btn btn-gold w-full"
               type="button"
               disabled={!canBuy}
-              onClick={addToBag}
+              onClick={(e) => addToBag(e)}
             >
               {!size
                 ? "اختار مقاس"

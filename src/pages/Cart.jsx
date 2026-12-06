@@ -61,7 +61,7 @@ export default function Cart() {
                         >
                           −
                         </button>
-                        <span aria-live="polite">{line.qty}</span>
+                        <span key={line.qty} className="qty__n" aria-live="polite">{line.qty}</span>
                         <button
                           type="button"
                           aria-label={"زوّد الكمية"}
