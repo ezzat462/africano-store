@@ -31,6 +31,21 @@ export default function Product() {
   const toast = useToast();
   const guide = useRef(null);
   const imgRef = useRef(null);
+  const buyRef = useRef(null);
+  const [showBar, setShowBar] = useState(false);
+
+  // بار الشراء الثابت: يطلع من تحت لما زرار الشراء يختفي فوق، ويختفي تاني
+  // لما الفوتر يبان (عشان ميغطيش عليه).
+  useEffect(() => {
+    const onScroll = () => {
+      const buy = buyRef.current?.getBoundingClientRect();
+      const foot = document.querySelector("footer")?.getBoundingClientRect();
+      setShowBar(Boolean(buy && buy.bottom < 0 && (!foot || foot.top > window.innerHeight)));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const [size, setSize] = useState(params.get("size") ?? "");
   const [notifyValue, setNotifyValue] = useState("");
@@ -341,7 +356,7 @@ export default function Product() {
             </div>
           )}
 
-          <div className="pdp-buy">
+          <div className="pdp-buy" ref={buyRef}>
             <button
               className="btn btn-gold w-full"
               type="button"
@@ -449,6 +464,28 @@ export default function Product() {
         </table>
         <p className="dialog-note">{"مقاسات تقريبية بالسنتيمتر، كل قطعة متقاسة مسطّحة. كلّم المحل على واتساب ونقيسلك القطعة نفسها."}</p>
       </dialog>
+
+      <div className={`buybar${showBar ? " is-on" : ""}`} aria-hidden={!showBar}>
+        <img src={colour.image} alt="" width="48" height="48" />
+        <div className="buybar-info">
+          <strong>{name}</strong>
+          <span>{`${cName} · ${money(style.price)}`}</span>
+        </div>
+        <button
+          className="btn btn-gold buybar-btn"
+          type="button"
+          tabIndex={showBar ? 0 : -1}
+          onClick={(e) => {
+            if (!size) {
+              document.querySelector('[aria-label="المقاس"]')?.scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
+            }
+            addToBag(e);
+          }}
+        >
+          {size ? "ضيف للسلة" : "اختار مقاس"}
+        </button>
+      </div>
     </>
   );
 }

@@ -17,6 +17,15 @@ const RAIL = [
   { src: "/assets/neon-sign.jpg", alt: "Calvin Klein underwear stacked under the neon shop sign", title: "Under the neon", sub: "Calvin Klein, stacked", w: 1100, h: 950 }
 ];
 
+const TICKER = [
+  "الدفع عند الاستلام",
+  "استلم من المحل",
+  "الشحن بيتظبط على واتساب",
+  "مقاسات من S لـ XXL",
+  "سنيكرز من 40 لـ 45",
+  "مفتوح كل يوم"
+];
+
 export default function Home() {
   const picks = featured(8);
   const brands = [...BRAND_STRIP, SHOP.name];
@@ -36,8 +45,8 @@ export default function Home() {
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-inner">
           <h1>
-            {"شكلك،"}
-            <em>{"وثقتك في نفسك."}</em>
+            <span className="hero-line">{"شكلك،"}</span>
+            <em className="hero-line">{"وثقتك في نفسك."}</em>
           </h1>
           <p className="lede">{"رجالي كاجوال وكلاسيك، بنختار كل قطعة بإيدينا. جاكيتات وتريكو وسنيكرز من براندات بتفرق."}</p>
           <div className="hero-cta">
@@ -64,6 +73,14 @@ export default function Home() {
             ))}
           </div>
           <span className="sr-only">{`الماركات المتاحة: ${brands.join(", ")}`}</span>
+        </div>
+      </div>
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[...TICKER, ...TICKER].map((t, i) => (
+            <span className="ticker-item" key={i}>{t}</span>
+          ))}
         </div>
       </div>
 
