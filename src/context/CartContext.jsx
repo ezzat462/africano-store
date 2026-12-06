@@ -40,9 +40,6 @@ function readStored() {
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState(readStored);
-  // دراور السلة: بيتفتح لما تضيف قطعة، وبيعرض اللي اتضافت.
-  const [drawerItem, setDrawerItem] = useState(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -72,8 +69,6 @@ export function CartProvider({ children }) {
       }
       return [...prev, { ...item, qty: item.qty || 1 }];
     });
-    setDrawerItem(item);
-    setDrawerOpen(true);
   }, []);
 
   const setQty = useCallback((key, qty) => {
@@ -115,8 +110,8 @@ export function CartProvider({ children }) {
   const total = lines.reduce((n, l) => n + l.line, 0);
 
   const value = useMemo(
-    () => ({ items, lines, count, total, add, setQty, remove, clear, keyOf, drawerItem, drawerOpen, setDrawerOpen }),
-    [items, lines, count, total, add, setQty, remove, clear, drawerItem, drawerOpen]
+    () => ({ items, lines, count, total, add, setQty, remove, clear, keyOf }),
+    [items, lines, count, total, add, setQty, remove, clear]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
