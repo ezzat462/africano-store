@@ -2,11 +2,19 @@ import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
+import CartDrawer from "./CartDrawer.jsx";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (hash) return;
+    // لينك بهاشتاج (زي "المقاسات" في الفوتر): روح للقسم نفسه مش لأول الصفحة.
+    if (hash) {
+      const id = hash.slice(1);
+      const t = setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return () => clearTimeout(t);
+    }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
   return null;
@@ -51,6 +59,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <CartDrawer />
     </>
   );
 }
