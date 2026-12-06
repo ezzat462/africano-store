@@ -181,7 +181,7 @@ export default function Product() {
 
   const addToBag = (e) => {
     cart.add({ style: style.slug, colour: colour.slug, size, qty: 1 });
-    toast(`اتضاف للسلة — ${cName} / ${size}`);
+    toast(`اتضاف للسلة — ${cName} / ${size}`, { label: "روح للسلة", to: "/cart" });
     const btn = e?.currentTarget;
     if (btn) {
       flyToBag(imgRef.current, btn);
