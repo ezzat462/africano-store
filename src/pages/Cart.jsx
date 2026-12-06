@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { SHOP } from "../config/shop.js";
 import { useCart } from "../context/CartContext.jsx";
-import { brandOf, colourName, demoNote, money, styleName, variantLabel } from "../lib/shop.js";
+import { brandOf, colourName, demoNote, featured, money, styleName, variantLabel } from "../lib/shop.js";
+import ProductCard from "../components/ProductCard.jsx";
 
 export default function Cart() {
   const cart = useCart();
@@ -22,11 +23,25 @@ export default function Cart() {
       <div className="wrap cart-layout">
         <div>
           {lines.length === 0 ? (
-            <div className="empty">
-              <h2>{"السلة فاضية"}</h2>
-              <p>{"اختار حاجة من الاستاند وهتستناك هنا."}</p>
-              <Link className="btn btn-gold" to="/shop">{"شوف كل حاجة"}</Link>
-            </div>
+            <>
+              <div className="empty">
+                <h2>{"السلة فاضية"}</h2>
+                <p>{"اختار حاجة من الاستاند وهتستناك هنا."}</p>
+                <Link className="btn btn-gold" to="/shop">{"شوف كل حاجة"}</Link>
+              </div>
+              <section className="sec sec-tight">
+                <div className="sec-head">
+                  <div>
+                    <span className="sec-label">{"ممكن يعجبك"}</span>
+                    <h2 className="sec-title">{"من الاستاند"}</h2>
+                  </div>
+                  <Link className="link-arrow" to="/shop">{"شوف الكل"} <span aria-hidden="true">→</span></Link>
+                </div>
+                <div className="grid grid-3">
+                  {featured(3).map((s) => <ProductCard key={s.slug} style={s} />)}
+                </div>
+              </section>
+            </>
           ) : (
             <>
               <div>

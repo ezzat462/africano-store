@@ -259,10 +259,6 @@ export default function Checkout() {
             <strong>{money(cart.total)}</strong>
           </div>
           <p className="summary-note">{"الشحن بيتحدد من المحل على واتساب حسب المحافظة. مفيش أي مبلغ بيتضاف هنا."}</p>
-          <div className="summary-row">
-            <span>{"الإجمالي"}</span>
-            <strong>{money(cart.total)}</strong>
-          </div>
           <Link className="btn btn-ghost w-full" to="/cart" style={{ marginTop: 16 }}>
             {"عدّل السلة"}
           </Link>

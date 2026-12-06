@@ -40,7 +40,8 @@ export default function Product() {
     const onScroll = () => {
       const buy = buyRef.current?.getBoundingClientRect();
       const foot = document.querySelector("footer")?.getBoundingClientRect();
-      setShowBar(Boolean(buy && buy.bottom < 0 && (!foot || foot.top > window.innerHeight)));
+      // يطلع بدري: أول ما زرار الشراء يعدّي 60% من الشاشة، مش لما يختفي خالص.
+      setShowBar(Boolean(buy && buy.bottom < window.innerHeight * 0.6 && (!foot || foot.top > window.innerHeight)));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -120,17 +121,17 @@ export default function Product() {
           [
             { transform: "translate(0, 0) scale(1)", opacity: 1, offset: 0 },
             {
-              transform: `translate(${midX - cx}px, ${midY - cy}px) scale(0.45)`,
+              transform: `translate(${midX - cx}px, ${midY - cy}px) scale(0.55)`,
               opacity: 0.95,
               offset: 0.55
             },
             {
-              transform: `translate(${tx - cx}px, ${ty - cy}px) scale(0.08)`,
+              transform: `translate(${tx - cx}px, ${ty - cy}px) scale(0.12)`,
               opacity: 0,
               offset: 1
             }
           ],
-          { duration: 750, easing: "cubic-bezier(0.45, 0, 0.2, 1)" }
+          { duration: 950, easing: "cubic-bezier(0.45, 0, 0.2, 1)" }
         )
         .onfinish = () => {
           clone.remove();

@@ -173,6 +173,11 @@ export default function Home() {
                 {SHOP.phone}
               </a>
             </div>
+            <div className="video-stats">
+              <div><b>{"18"}</b><span>{"موديل في المحل"}</span></div>
+              <div><b>{"3.4 ألف"}</b><span>{"متابع على فيسبوك"}</span></div>
+              <div><b>{"40–45"}</b><span>{"مقاسات السنيكرز"}</span></div>
+            </div>
           </div>
         </div>
       </section>
