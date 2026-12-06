@@ -21,9 +21,17 @@ const BagIcon = () => (
 export default function Header() {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [q, setQ] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Keep the search box in sync with the URL (back/forward, or arriving
   // from a search elsewhere), instead of keeping stale text.
@@ -59,7 +67,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={scrolled ? "site-header site-header--scrolled" : "site-header"}>
         <div className="header-inner">
           <Link className="brandmark" to="/" aria-label={`${SHOP.name} — الصفحة الرئيسية`}>
             <span className="brandmark-chip">

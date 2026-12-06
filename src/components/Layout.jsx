@@ -12,11 +12,38 @@ function ScrollToTop() {
   return null;
 }
 
+// أقسام الصفحة بتطلع تدريجياً وانت بتنزل لتحت. الكلاس بيتضاف من الجافاسكريبت
+// بس، فلو الجافاسكريبت أو الـ observer مشتغلش، الصفحة بتفضل باينة عادي.
+function Reveal() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const els = Array.from(document.querySelectorAll("main .sec, main .hero-full"));
+    els.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
+  return null;
+}
+
 export default function Layout() {
   return (
     <>
       <a className="skip" href="#main">{"روح للمحتوى"}</a>
       <ScrollToTop />
+      <Reveal />
       <Header />
       <main id="main">
         <Suspense fallback={<p className="page-fallback">{"لحظة…"}</p>}>
