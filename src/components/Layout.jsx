@@ -2,7 +2,6 @@ import { Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
-import CartDrawer from "./CartDrawer.jsx";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -59,7 +58,6 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
-      <CartDrawer />
     </>
   );
 }
